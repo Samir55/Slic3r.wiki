@@ -1,4 +1,9 @@
-Note: This report depends heavily on the official 3MF Core Specification Format found [found in this link](http://3mf.io/wp-content/uploads/2016/03/3MFcoreSpec_1.1.pdf). It contains images and text from this file. 
+Note: This report depends heavily on the official 3MF Core Specification Format found [found in this link](http://3mf.io/wp-content/uploads/2016/03/3MFcoreSpec_1.1.pdf). It contains images and text from this file.
+
+```
+What things should we support? Can we use it to store configuration like we do for AMF?
+```
+ 
 ## Some Basic Definitions
 - **3MF Document.** The digital manifestation of an OPC package that contains a 3D payload that conforms with the 3MF specification. 
 
@@ -95,9 +100,13 @@ This is the recommended convention for naming parts in the 3MF Document format:
 ```
 
 ### Metadata Element
-``` I have a question here. 
+``` 
+I have a question here. 
 Is this table the complete one. The link found in the specification is broken?
-Also If I want to include Slic3r metadata what should I do here? I must prefix the metadata name with a valid XML namespace declared on the model element. Can I include another XML namespace specific to Slic3r and keep the same naming conventions of the specification?  ```
+Also If I want to include Slic3r metadata what should I do here? 
+I must prefix the metadata name with a valid XML namespace declared on the model element. How can I achieve that?
+Can I include another XML namespace specific to Slic3r and keep the same naming conventions of the specification?  ```
+```
 
 ![](http://i.imgur.com/fn0mnOR.png)
 
@@ -112,4 +121,24 @@ Metadata in 3MF Documents without a namespace name must be restricted to names a
 * ModificationDate
 
 Consumers must ignore any metadata with name they don't recognize. the content of metadata element can be any string.
+
+A consumer that wishes to receive additional information using the previous mechanism **should publish a namespace URI and a set of well-defined metadata names and expected content** in order for producers to generate content in expected Format
+
+Producers must not create multiple metadata elements with the same name.
+
+### Resources Element
+![](http://i.imgur.com/IhF8XDd.png)
+
+* <resources> element acts as the root element of a libra of constituent pieces of the overall 3D object definition (Objects, properties and materials are referred to as resources in the 3MF specification). 
+
+* Resource IDs must be unique within the model element.
+
+* As we see in the resources we define <object> element which describes an object that could be manufactured but necessarily will be manufactured. Objects are defined as resources primarily to aid in modularizing design and re-use of component, thus compacting the overall markup size.
+
+### Build Element
+![](http://i.imgur.com/5GOSWoj.png)
+* The build element contains one or more items (object referenced must be found in the resources element in this 3D model) to be manufactured.
+
+### Item Element
+
 
