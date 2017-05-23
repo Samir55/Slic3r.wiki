@@ -151,4 +151,8 @@ Also I have found these lines that I didn't understand:
 A 3MF Document may include multiple objects to manufacture at the same time. The arrangement of these items in the build is considered a default; consumers MAY rearrange the items for manufacturing in order to better pack the build volume. Sometimes objects are arranged in the coordinate space so as to be manufactured in an interlocking fashion; producers of these objects SHOULD collect them as components (see §4.2, “Components”), as 3D manufacturing devices MUST NOT transform components of an object relative to each other.
 ```
 
+## Object Resources
+* Object resources describe reusable objects that may be output (by reference) or composed into more complex objects or assemblies.
+![](http://i.imgur.com/mIUhI9k.png)
+![](http://i.imgur.com/D4sQQkn.png)
  
