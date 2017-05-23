@@ -155,4 +155,21 @@ A 3MF Document may include multiple objects to manufacture at the same time. The
 * Object resources describe reusable objects that may be output (by reference) or composed into more complex objects or assemblies.
 ![](http://i.imgur.com/mIUhI9k.png)
 ![](http://i.imgur.com/D4sQQkn.png)
- 
+
+```
+Question in the annotation of "Type" attribute. Do we need to know the difference in the model?  
+```
+
+* An <object> element has attributes for the property group and specific property member that are to be applied to the entire object except where overridden by a descendant element such as <triangle> element or a component-referenced <object> element.
+* The object type is ignored in the objects that contain components as the type is always overrides by descendant objects. Producers must not assign pid or pindex attributes to objects that contain components.
+
+* Objects thumbnails must have and appropriate 3D Texture relationship to the model part.
+
+```
+Please comment on this lines (I don't know if this is needed in our case or not): "Found in page 26."
+Part numbers are intended as a way to keep track of objects which may have been modified during a tool chain. When editing or processing a 3MF document, these part numbers SHOULD be preserved to the greatest degree possible, duplicating them for objects split into pieces, removing them from objects that are combined, and maintaining them for objects that are modified.
+```
+
+### Mesh Element
+![](http://i.imgur.com/q9Yje2Q.png)
+* The <mesh> element is the root of a triangular mesh representation of an object volume. It contains a set of vertices and a set of triangles
