@@ -1,3 +1,4 @@
+Note: This report depends heavily on the official 3MF Core Specification Format found [found in this link](http://3mf.io/wp-content/uploads/2016/03/3MFcoreSpec_1.1.pdf). It contains images and text from this file. 
 ## Some Basic Definitions
 - **3MF Document.** The digital manifestation of an OPC package that contains a 3D payload that conforms with the 3MF specification. 
 
@@ -79,6 +80,7 @@ This is the recommended convention for naming parts in the 3MF Document format:
 
 ### Model Element
  
+![](http://i.imgur.com/Bfg46zv.png)
 * The <model> element is the root element of the 3D Model part in the 3D payload. There exists only one model in a 3D Model part.
 * A model may have 0 or many child metadata elements.
 * Example in XML 
