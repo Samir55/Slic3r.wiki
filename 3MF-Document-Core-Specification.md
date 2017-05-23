@@ -1,32 +1,61 @@
 ## Some Basic Definitions
-**3MF Document.** The digital manifestation of an OPC package that contains a 3D payload that conforms with the 3MF specification. 
+- **3MF Document.** The digital manifestation of an OPC package that contains a 3D payload that conforms with the 3MF specification. 
 
-**Editor.** A software, service, or device that both reads in and writes out 3MF Documents, possibly changing the content in between. 
+- **Editor.** A software, service, or device that both reads in and writes out 3MF Documents, possibly changing the content in between. 
 
 ## 3MF Document Format
 
-The 3MF Document format represents a 3D model which represents one or more object descriptions in a markup format. It contains all the necessary information to generate a physical object through additive manufacturing or subtractive manufacturing. 
+* The 3MF Document format represents a 3D model which represents one or more object descriptions in a markup format. It contains all the necessary information to generate a physical object through additive manufacturing or subtractive manufacturing. 
 
-The 3MF Document format uses a ZIP archive for its physical model. The Open Packaging specification describes a packaging model. The 3MF Document format includes a well defined set of parts and relationships, each fulfilling a specific purpose in the document. The format also extends the package features including digital signatures and thumbnails.
+* The 3MF Document format uses a ZIP archive for its physical model. 
 
-## B. Parts and Relationships  
-Figure 1: A typical 3MF Document.
+* The 3MF Document format includes a well defined set of parts and relationships, each fulfilling a specific purpose in the document. The format also extends the package features including digital signatures and thumbnails.
 
-Here are a table of 3MF Document parts:
-Table 1:  3MF Document parts.
+## Parts and Relationships  
+* The packaging conventions described in the Open Packaging Conventions (OPC) specification can be used to carry any payload. **A payload** is a complete collection of interdependent parts and relationships within a package. 
+* The payload in 3MF Document 3D object definition and its supporting files is called the 3D payload and it has a 3D Model root part.
 
 ### 3D Payload
-It’s a payload that contains 3D Model root. There can be more than one 3D payload but there is only one primary payload. 3MF Document StartPart reference relationship is a relationship to identify the primary (root) 3D payload.
+It’s a payload that contains 3D Model root. There can be more than one 3D payload but there is only one primary 3D payload.
+
+### 3D Parts and Payload Relationships
+* **3MF Document StartPart relationship** is a specific relationship to identify the root (3D Model part) of the 3D payload. **The primary 3D payload root** is the 3D Model part referenced by the **3MF Document StartPart relationship** to find the primary 3D payload in the package. 
+```
+See a file
+```
+
+* The payload includes the full set of parts required for processing the 3D Model part and all content to be used to manufacture an object described in the #D payload must contained in the 3MF Document.
+
+* Parts included in the 3D payload are explicitly linked to the 3D payload root by relationship.
+
+The parts found in 3MF Document:
+![](http://i.imgur.com/zhOODha.png)
+
+A typical 3MF Document:
+![](http://i.imgur.com/obLq4HX.png)
+
 ### 3D Model Part
-The 3D model part contains definitions of one or more objects to be fabricated. 
-The 3D Model part is the only valid root of a 3D payload.
-The 3D Model has 2 sections: a set of resource definitions that include objects and materials, as well as a set of specific items to actually build.  
-Thumbnail Part
+* The 3D model part contains definitions of one or more objects to be fabricated. 
+* The 3D Model part is the only valid root of a 3D payload.
+* The 3D Model has 2 sections: a set of resource definitions that include objects and materials, as well as a set of specific items to actually build.  
+
+### Thumbnail Part
 Thumbnails are small images that represent the content of the entire 3MF Document.
 Thumbnails part must be in JPEG or PNG format.
-PrintTicket Part
-It provide user intent and device configuration information to printing consumers. 
-C. A PrintTicket can be attached only to a 3D Model part and each 3D Model part must attach no more than one PrintTicket.
+
+### PrintTicket Part
+* It provide user intent and device configuration information to printing consumers. 
+* A PrintTicket can be attached only to a 3D Model part and each 3D Model part must attach no more than one PrintTicket.
+* The PrintTicket format is governed by the specific consumer environment. For example, for printing on Microsoft Windows, valid PrintTicket settings are specified in the Print Schema Keywords for 3D Manufacturing specification.
+* If no PrintTicket is provided or the PrintTicket provided is not supported by the consumer, it is left to the consumer to apply its own defaults.
+
+### Part Naming Recommendations
+This is the recommended convention for naming parts in the 3MF Document format:
+* The 3D Model part name should contain two segments, the first being “/3D/” and the second with the extension “.model” on the last segment, For example ``` “/3D/3dModel.model” ```. 
+* The PrintTicket part name should be associated via relationship with the 3D Model part and contains three segments, using “/3D/Metadata/” as the first two segments with the extension “.xml”. For example ``` “/3D/Metadata/Model_PT.xml” ```. 
+* 3D Texture part names should contain three segments, using “/3D/Textures/” as the first two segments, for example ``` “/3D/Textures/coloring.png” ```. 3D Texture parts must be associated with the 3D Model part via relationship.
+* The names of any non-standard parts that are associated with the 3D payload should contain 3 segments, using “/3D/Other/” as the first two segments.
+
 3D Models
 Coordinate Space
 Coordinates are based on the right hand coordinate space. Origin is at the bottom front left corner of the device’s output field (i.e. print bed), with the x-axis increasing to the right of the output field, the y-axis increasing to the back of the output field, and the z-axis increasing to the top of the output field. 
