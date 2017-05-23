@@ -56,40 +56,33 @@ This is the recommended convention for naming parts in the 3MF Document format:
 * 3D Texture part names should contain three segments, using “/3D/Textures/” as the first two segments, for example ``` “/3D/Textures/coloring.png” ```. 3D Texture parts must be associated with the 3D Model part via relationship.
 * The names of any non-standard parts that are associated with the 3D payload should contain 3 segments, using “/3D/Other/” as the first two segments.
 
-3D Models
-Coordinate Space
-Coordinates are based on the right hand coordinate space. Origin is at the bottom front left corner of the device’s output field (i.e. print bed), with the x-axis increasing to the right of the output field, the y-axis increasing to the back of the output field, and the z-axis increasing to the top of the output field. 
+## 3D Models
+### Coordinate Space
+* Coordinates are based on the right hand coordinate space. Origin is at the bottom front left corner of the device’s output field (i.e. print bed), with the x-axis increasing to the right of the output field, the y-axis increasing to the back of the output field, and the z-axis increasing to the top of the output field. 
 
+![](http://i.imgur.com/i7JQNDs.png)
 
-
-
-
-
-
-
-
-Relative Directions and Measurements
-Top —> The XY plane at the maximum printable Z value.
-Bottom —> The XY plane at the minimum (Zero) printable Z value.
-Right —> The ZY plane maximum printable X value.
-Left —> The ZY plane at the minimum (Zero) X value.
-Back —> The XY plane at the maximum printable Z value.
-Front —> The XY plane at the minimum (Zero) printable Z value.
+### Relative Directions and Measurements
+* Top —> The XY plane at the maximum printable Z value.
+* Bottom —> The XY plane at the minimum (Zero) printable Z value.
+* Right —> The ZY plane maximum printable X value.
+* Left —> The ZY plane at the minimum (Zero) X value.
+* Back —> The XY plane at the maximum printable Z value.
+* Front —> The XY plane at the minimum (Zero) printable Z value.
  
-3D Matrices
+### 3D Matrices
+* This matrix shouldn't be singular or nearly singular.
+* The first 3 columns are only provided the forth one has fixed values 0.0 0.0 0.0 1.0.
+* The model after transformation should have a positive volume and should be located in the positive octant of the coordinate space.
 
+![](http://i.imgur.com/Dxmow2j.png)
 
-
-
-
-This matrix shouldn't be singular or nearly singular.
-The first 3 columns are only provided the forth one has fixed values 0.0 0.0 0.0 1.0.
-The model after transformation should have a positive volume and should be located in the positive octant of the coordinate space.
-3D Model
+### Model Element
  
-The <model> element is the root element of the 3D Model part in the 3D payload. There exists only one model in a 3D Model part.
-A model may have 0 or many child metadata elements.
-Example in XML 
+* The <model> element is the root element of the 3D Model part in the 3D payload. There exists only one model in a 3D Model part.
+* A model may have 0 or many child metadata elements.
+* Example in XML 
+```XML
 <model unit=“millimeter” xml:lang=“en-US”> 
 	<metadata name”Title”> Tree </metadata>
 	<resources>  // A list of all resources (meshes, volumes, objects) (We’ll talk about this element later)
@@ -97,3 +90,4 @@ Example in XML
 	<build> // A list of the objects that should actually be manufactured.
 	<build>
 </model>
+```
