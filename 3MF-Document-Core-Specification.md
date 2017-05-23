@@ -93,3 +93,23 @@ This is the recommended convention for naming parts in the 3MF Document format:
 	<build>
 </model>
 ```
+
+### Metadata Element
+``` I have a question here. 
+Is this table the complete one. The link found in the specification is broken?
+Also If I want to include Slic3r metadata what should I do here? I must prefix the metadata name with a valid XML namespace declared on the model element. Can I include another XML namespace specific to Slic3r and keep the same naming conventions of the specification?  ```
+
+![](http://i.imgur.com/fn0mnOR.png)
+
+Metadata in 3MF Documents without a namespace name must be restricted to names and values defined in the specification. If the name value is not defined in the specification it must be prefixed with the namespace of an XML namespace declaration on the <model> element. The valid names and content of metadata values include:
+* Title
+* Designer
+* Description
+* Copyright
+* LicenseTerms
+* Rating
+* CreationData
+* ModificationDate
+
+Consumers must ignore any metadata with name they don't recognize. the content of metadata element can be any string.
+
