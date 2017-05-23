@@ -173,3 +173,26 @@ Part numbers are intended as a way to keep track of objects which may have been 
 ### Mesh Element
 ![](http://i.imgur.com/q9Yje2Q.png)
 * The <mesh> element is the root of a triangular mesh representation of an object volume. It contains a set of vertices and a set of triangles
+
+### Vertices Element
+
+
+### Vertex Element
+
+### Triangles Element
+
+### Triangle Element
+
+### Components Element (Like Constellation in AMF Spec.)
+
+### Component Element
+
+## Material Resources
+
+### <basematerials> Element
+
+## Base Material
+
+
+
+
