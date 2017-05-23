@@ -140,5 +140,15 @@ Producers must not create multiple metadata elements with the same name.
 * The build element contains one or more items (object referenced must be found in the resources element in this 3D model) to be manufactured.
 
 ### Item Element
+![](http://i.imgur.com/5u5RsZj.png)
+* The <item> element identifies one object resource to be output by the 3D manufacturing device. It contains the transformation matrix that must be applied to the referenced object before outputting the object.
 
+```
+I have a question here. I've found in the specification 24 these lines and I wonder if these lines will matter in reading/ writing 3MF formats in Slic3r : 
+If the items overlap, 3D manufacturing devices MUST use the Positive fill rule (described in section 4.1.1) to resolve the ambiguity. To avoid this, 3D manufacturing devices SHOULD NOT allow items to overlap when packing the build volume.
 
+Also I have found these lines that I didn't understand:
+A 3MF Document may include multiple objects to manufacture at the same time. The arrangement of these items in the build is considered a default; consumers MAY rearrange the items for manufacturing in order to better pack the build volume. Sometimes objects are arranged in the coordinate space so as to be manufactured in an interlocking fashion; producers of these objects SHOULD collect them as components (see §4.2, “Components”), as 3D manufacturing devices MUST NOT transform components of an object relative to each other.
+```
+
+ 
