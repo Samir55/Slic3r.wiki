@@ -57,9 +57,9 @@ Thumbnails part must be in JPEG or PNG format.
 
 ### Part Naming Recommendations
 This is the recommended convention for naming parts in the 3MF Document format:
-* The 3D Model part name should contain two segments, the first being “/3D/” and the second with the extension “.model” on the last segment, For example ``` “/3D/3dModel.model” ```. 
-* The PrintTicket part name should be associated via relationship with the 3D Model part and contains three segments, using “/3D/Metadata/” as the first two segments with the extension “.xml”. For example ``` “/3D/Metadata/Model_PT.xml” ```. 
-* 3D Texture part names should contain three segments, using “/3D/Textures/” as the first two segments, for example ``` “/3D/Textures/coloring.png” ```. 3D Texture parts must be associated with the 3D Model part via relationship.
+* The 3D Model part name should contain two segments, the first being “/3D/” and the second with the extension “.model” on the last segment, For example, ``` “/3D/3dModel.model” ```. 
+* The PrintTicket part name should be associated via a relationship with the 3D Model part and contains three segments, using “/3D/Metadata/” as the first two segments with the extension “.xml”. For example ``` “/3D/Metadata/Model_PT.xml” ```. 
+* 3D Texture part names should contain three segments, using “/3D/Textures/” as the first two segments, for example, ``` “/3D/Textures/coloring.png” ```. 3D Texture parts must be associated with the 3D Model part via relationship.
 * The names of any non-standard parts that are associated with the 3D payload should contain 3 segments, using “/3D/Other/” as the first two segments.
 
 ## 3D Models
@@ -78,7 +78,7 @@ This is the recommended convention for naming parts in the 3MF Document format:
  
 ### 3D Matrices
 * This matrix shouldn't be singular or nearly singular.
-* The first 3 columns are only provided the forth one has fixed values 0.0 0.0 0.0 1.0.
+* The first 3 columns are only provided the fourth one has fixed values 0.0 0.0 0.0 1.0.
 * The model after transformation should have a positive volume and should be located in the positive octant of the coordinate space.
 
 ![](http://i.imgur.com/Dxmow2j.png)
@@ -160,14 +160,14 @@ A 3MF Document may include multiple objects to manufacture at the same time. The
 Question in the annotation of "Type" attribute. Do we need to know the difference in the model?  
 ```
 
-* An <object> element has attributes for the property group and specific property member that are to be applied to the entire object except where overridden by a descendant element such as <triangle> element or a component-referenced <object> element.
+* An <object> element has attributes for the property group and specific property member that are to be applied to the entire object except where overridden by a descendant element such as <triangle> element or a component referenced <object> element.
 * The object type is ignored in the objects that contain components as the type is always overrides by descendant objects. Producers must not assign pid or pindex attributes to objects that contain components.
 
 * Objects thumbnails must have and appropriate 3D Texture relationship to the model part.
 
 ```
 Please comment on this lines (I don't know if this is needed in our case or not): "Found in page 26."
-Part numbers are intended as a way to keep track of objects which may have been modified during a tool chain. When editing or processing a 3MF document, these part numbers SHOULD be preserved to the greatest degree possible, duplicating them for objects split into pieces, removing them from objects that are combined, and maintaining them for objects that are modified.
+Part numbers are intended as a way to keep track of objects which may have been modified during a toolchain. When editing or processing a 3MF document, these part numbers SHOULD be preserved to the greatest degree possible, duplicating them for objects split into pieces, removing them from objects that are combined, and maintaining them for objects that are modified.
 ```
 
 ### Mesh Element
@@ -189,7 +189,7 @@ Part numbers are intended as a way to keep track of objects which may have been 
 ![](http://i.imgur.com/DZMh39C.png)
 ![](http://i.imgur.com/tyseofc.png)
 * A triangle element represent a single face of the mesh. The order of v1, v2 and v3 is defined in counter-clockwise order to make the face normal point outside of the object. The indices of v1, v2, v3 must be distinct.
-* The property group is specified by the pid attribute, if different than the property group defined at the object-level. Since this is applied to the whole triangle, it implicitly forces the three properties to be from the same group, which implies they are of the same type, as defined by possible extensions to this spec.
+* The property group is specified by the pid attribute, if different than the property group defined at the object level. Since this is applied to the whole triangle, it implicitly forces the three properties to be from the same group, which implies they are of the same type, as defined by possible extensions to this spec.
 
 ### Components Element
 ![](http://i.imgur.com/vEY62C4.png)
