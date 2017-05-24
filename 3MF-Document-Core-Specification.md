@@ -97,16 +97,11 @@ This is the recommended convention for naming parts in the 3MF Document format:
 	<build> // A list of the objects that should actually be manufactured.
 	<build>
 </model>
-```
+
 
 ### Metadata Element
-``` 
-I have a question here. 
-Is this table the complete one. The link found in the specification is broken?
-Also If I want to include Slic3r metadata what should I do here? 
-I must prefix the metadata name with a valid XML namespace declared on the model element. How can I achieve that?
-Can I include another XML namespace specific to Slic3r and keep the same naming conventions of the specification?  ```
-```
+
+
 
 ![](http://i.imgur.com/fn0mnOR.png)
 
@@ -143,32 +138,15 @@ Producers must not create multiple metadata elements with the same name.
 ![](http://i.imgur.com/5u5RsZj.png)
 * The <item> element identifies one object resource to be output by the 3D manufacturing device. It contains the transformation matrix that must be applied to the referenced object before outputting the object.
 
-```
-I have a question here. I've found in the specification 24 these lines and I wonder if these lines will matter in reading/ writing 3MF formats in Slic3r : 
-If the items overlap, 3D manufacturing devices MUST use the Positive fill rule (described in section 4.1.1) to resolve the ambiguity. To avoid this, 3D manufacturing devices SHOULD NOT allow items to overlap when packing the build volume.
-
-Also I have found these lines that I didn't understand:
-A 3MF Document may include multiple objects to manufacture at the same time. The arrangement of these items in the build is considered a default; consumers MAY rearrange the items for manufacturing in order to better pack the build volume. Sometimes objects are arranged in the coordinate space so as to be manufactured in an interlocking fashion; producers of these objects SHOULD collect them as components (see §4.2, “Components”), as 3D manufacturing devices MUST NOT transform components of an object relative to each other.
-```
-
 ## Object Resources
 * Object resources describe reusable objects that may be output (by reference) or composed into more complex objects or assemblies.
 ![](http://i.imgur.com/mIUhI9k.png)
 ![](http://i.imgur.com/D4sQQkn.png)
 
-```
-Question in the annotation of "Type" attribute. Do we need to know the difference in the model?  
-```
-
 * An <object> element has attributes for the property group and specific property member that are to be applied to the entire object except where overridden by a descendant element such as <triangle> element or a component referenced <object> element.
 * The object type is ignored in the objects that contain components as the type is always overrides by descendant objects. Producers must not assign pid or pindex attributes to objects that contain components.
 
 * Objects thumbnails must have and appropriate 3D Texture relationship to the model part.
-
-```
-Please comment on this lines (I don't know if this is needed in our case or not): "Found in page 26."
-Part numbers are intended as a way to keep track of objects which may have been modified during a toolchain. When editing or processing a 3MF document, these part numbers SHOULD be preserved to the greatest degree possible, duplicating them for objects split into pieces, removing them from objects that are combined, and maintaining them for objects that are modified.
-```
 
 ### Mesh Element
 ![](http://i.imgur.com/q9Yje2Q.png)
@@ -218,19 +196,60 @@ I see we may ignore Thumbnails, Digital signatures, Protected content found in p
 * Triangles -> TriangleMeshes in ModelVolumes.
 * Objects in Build items elements (The output) -> ModelObjects.
 
+## What Should Slic3r support?
+* base materials elements.
+* Model element metadata.
+* Model resources element. 
+
+
+## What may not Slic3r support?
+* Digital signatures.
+* PrintTicket.
+* Thumbnail (as the file may be read from other supported formats where there are no thumbnails available).
+
+
 ## Comments
 * Should I read all objects or the ones that are considered output in the build element? I am thinking about reading all objects from 3MF file and create instances for those only are found in build element.
 
-* Also there is a concern in components element in object element. How can I save those components in the ModelObject?
+* Also there is a concern in components element in object element. How can I save those components in the ModelObject?. In other words how can I show that the components are part of the ModelObject or I should append each component object recursively to the parent object ModelVolumes.
 
 * As we see, Materials in 3MF core specification that materials carry basic attributes (name and display color), so they describe surface of the meshes and don't say anything about the interior of the object. **textures and other advanced materials are found in the 3MF Materials and Properties Extension [found here](http://3mf.io/wp-content/uploads/2015/04/3MFmaterialsSpec_1.0.1.pdf) ** So, what should I do? 
 
 * Regarding the metadata of the model element, I am asking where to save those data in Slic3r::Model or we should ignore them if they are not saved by Slic3r.
 
+* Regarding the printTicket I don't understand how we can make use of it if applicable. 
 
+* Regarding storing configuration in 3MF metadata element, How can I achieve that? as this needs to create an XML namespace as 3MF metadata name must be a one from a set of valid names.
+
+* Regarding part number in object element, Is this needed to be saved in Slic3r?
+
+
+``` 
+I have a question here. 
+If I want to include Slic3r metadata what should I do here? 
+I must prefix the metadata name with a valid XML namespace declared on the model element. How can I achieve that?
+Can I include another XML namespace specific to Slic3r and keep the same naming conventions of the specification?  ```
+
+```
+I have a question here. I've found in the specification (in page 24) and I wonder if these lines will matter in reading/ writing 3MF formats in Slic3r : 
+If the items overlap, 3D manufacturing devices MUST use the Positive fill rule (described in section 4.1.1) to resolve the ambiguity. To avoid this, 3D manufacturing devices SHOULD NOT allow items to overlap when packing the build volume.
+
+Also I have found these lines that I didn't understand:
+A 3MF Document may include multiple objects to manufacture at the same time. The arrangement of these items in the build is considered a default; consumers MAY rearrange the items for manufacturing in order to better pack the build volume. Sometimes objects are arranged in the coordinate space so as to be manufactured in an interlocking fashion; producers of these objects SHOULD collect them as components, as 3D manufacturing devices MUST NOT transform components of an object relative to each other.
+```
+
+```
+Question in the annotation of "Type" attribute in the object element. Do we need to know the difference in the model type?  
+```
+
+```
+Please comment on this lines (I don't know if this is needed in our case or not): "Found in page 26."
+Part numbers are intended as a way to keep track of objects which may have been modified during a toolchain. 
+When editing or processing a 3MF document, these part numbers SHOULD be preserved to the greatest degree possible, duplicating them for objects split into pieces, removing them from objects that are combined, 
+and maintaining them for objects that are modified.
+```
 
 ## 3MF Extensions
 * 3MF Materials and Properties Extension.
 * 3MF Slice Extension.
 * 3MF Production Extension.
-
