@@ -1,8 +1,4 @@
 Note: This report depends heavily on the official 3MF Core Specification Format found [found in this link](http://3mf.io/wp-content/uploads/2016/03/3MFcoreSpec_1.1.pdf). It contains images and text from this file.
-
-```
-What things should we support? Can we use it to store configuration like we do for AMF?
-```
  
 ## Some Basic Definitions
 - **3MF Document.** The digital manifestation of an OPC package that contains a 3D payload that conforms with the 3MF specification. 
@@ -97,6 +93,7 @@ This is the recommended convention for naming parts in the 3MF Document format:
 	<build> // A list of the objects that should actually be manufactured.
 	<build>
 </model>
+```
 
 
 ### Metadata Element
@@ -228,7 +225,9 @@ I see we may ignore Thumbnails, Digital signatures, Protected content found in p
 I have a question here. 
 If I want to include Slic3r metadata what should I do here? 
 I must prefix the metadata name with a valid XML namespace declared on the model element. How can I achieve that?
-Can I include another XML namespace specific to Slic3r and keep the same naming conventions of the specification?  ```
+Can I include another XML namespace specific to Slic3r and keep the same naming conventions of the specification?  
+
+```
 
 ```
 I have a question here. I've found in the specification (in page 24) and I wonder if these lines will matter in reading/ writing 3MF formats in Slic3r : 
