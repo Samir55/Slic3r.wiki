@@ -22,9 +22,6 @@ It’s a payload that contains 3D Model root. There can be more than one 3D payl
 
 ### 3D Parts and Payload Relationships
 * **3MF Document StartPart relationship** is a specific relationship to identify the root (3D Model part) of the 3D payload. **The primary 3D payload root** is the 3D Model part referenced by the **3MF Document StartPart relationship** to find the primary 3D payload in the package. 
-```
-See a file
-```
 
 * The payload includes the full set of parts required for processing the 3D Model part and all content to be used to manufacture an object described in the #D payload must contained in the 3MF Document.
 
