@@ -175,13 +175,21 @@ Part numbers are intended as a way to keep track of objects which may have been 
 * The <mesh> element is the root of a triangular mesh representation of an object volume. It contains a set of vertices and a set of triangles
 
 ### Vertices Element
-
-
+![](http://i.imgur.com/bJ7m5PG.png)
+* The vertices element contains all <vertex> elements for the current object. These vertices represent the three corners of each triangle mesh. 
+* A vertex array must contain less than 2^31 vertices.
 ### Vertex Element
+![](http://i.imgur.com/E7WDJKn.png)
 
 ### Triangles Element
+![](http://i.imgur.com/RVq8Cak.png)
+* If the object type is "model", then the number of triangles must be at least 4 to form a solid body.
 
 ### Triangle Element
+![](http://i.imgur.com/DZMh39C.png)
+![](http://i.imgur.com/tyseofc.png)
+* A triangle element represent a single face of the mesh. The order of v1, v2 and v3 is defined in counter-clockwise order to make the face normal point outside of the object. The indices of v1, v2, v3 must be distinct.
+* The property group is specified by the pid attribute, if different than the property group defined at the object-level. Since this is applied to the whole triangle, it implicitly forces the three properties to be from the same group, which implies they are of the same type, as defined by possible extensions to this spec.
 
 ### Components Element (Like Constellation in AMF Spec.)
 
@@ -192,7 +200,5 @@ Part numbers are intended as a way to keep track of objects which may have been 
 ### <basematerials> Element
 
 ## Base Material
-
-
 
 
