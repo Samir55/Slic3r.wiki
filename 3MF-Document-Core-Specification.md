@@ -191,7 +191,7 @@ Part numbers are intended as a way to keep track of objects which may have been 
 * A triangle element represent a single face of the mesh. The order of v1, v2 and v3 is defined in counter-clockwise order to make the face normal point outside of the object. The indices of v1, v2, v3 must be distinct.
 * The property group is specified by the pid attribute, if different than the property group defined at the object-level. Since this is applied to the whole triangle, it implicitly forces the three properties to be from the same group, which implies they are of the same type, as defined by possible extensions to this spec.
 
-### Components Element (Like Constellation in AMF Spec.)
+### Components Element
 ![](http://i.imgur.com/vEY62C4.png)
 * The <components> element acts as a container for all components to be composed into the current object. A component is an object resource that is used in the context of another object definition. Through the use of components, a producer can reduce the overall size of the 3MF Document. For example, if the 3MF Document describes a car 3D object, there may be a car object resource that uses 1 auto body component instance and 4 component instances of tire object resources, to place the wheels on the car’s body object after applying the necessary rotation and translation (via transform).
 * A 3D manufacturing device MUST respect the relative positions of the component objects; it MUST NOT transform them relative to each other except as specified in the document.
@@ -209,4 +209,28 @@ Part numbers are intended as a way to keep track of objects which may have been 
 ![](http://i.imgur.com/jfaUXE6.png)
 ![](http://i.imgur.com/7AFdLjc.png)
 
+## 3MF Document Package Features
+I see we may ignore Thumbnails, Digital signatures, Protected content found in pages 36, 37, and 38. I see we won't need those parts when reading / writing 3MF in Slic3r.
+
+## 3MF to Slic3r::Model Mappings
+
+* Material Element ->  ModelMaterial.
+* Triangles -> TriangleMeshes in ModelVolumes.
+* Objects in Build items elements (The output) -> ModelObjects.
+
+## Comments
+* Should I read all objects or the ones that are considered output in the build element? I am thinking about reading all objects from 3MF file and create instances for those only are found in build element.
+
+* Also there is a concern in components element in object element. How can I save those components in the ModelObject?
+
+* As we see, Materials in 3MF core specification that materials carry basic attributes (name and display color), so they describe surface of the meshes and don't say anything about the interior of the object. **textures and other advanced materials are found in the 3MF Materials and Properties Extension [found here](http://3mf.io/wp-content/uploads/2015/04/3MFmaterialsSpec_1.0.1.pdf) ** So, what should I do? 
+
+* Regarding the metadata of the model element, I am asking where to save those data in Slic3r::Model or we should ignore them if they are not saved by Slic3r.
+
+
+
+## 3MF Extensions
+* 3MF Materials and Properties Extension.
+* 3MF Slice Extension.
+* 3MF Production Extension.
 
