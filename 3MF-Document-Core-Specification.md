@@ -192,13 +192,20 @@ Part numbers are intended as a way to keep track of objects which may have been 
 * The property group is specified by the pid attribute, if different than the property group defined at the object-level. Since this is applied to the whole triangle, it implicitly forces the three properties to be from the same group, which implies they are of the same type, as defined by possible extensions to this spec.
 
 ### Components Element (Like Constellation in AMF Spec.)
-
+![](http://i.imgur.com/vEY62C4.png)
+* The <components> element acts as a container for all components to be composed into the current object. A component is an object resource that is used in the context of another object definition. Through the use of components, a producer can reduce the overall size of the 3MF Document. For example, if the 3MF Document describes a car 3D object, there may be a car object resource that uses 1 auto body component instance and 4 component instances of tire object resources, to place the wheels on the car’s body object after applying the necessary rotation and translation (via transform).
+* A 3D manufacturing device MUST respect the relative positions of the component objects; it MUST NOT transform them relative to each other except as specified in the document.
+* In order to avoid integer overflows, a components element MUST contain less than 2^31 components.
 ### Component Element
-
+![](http://i.imgur.com/XPvbEsR.png)
+* A component selects a pre-defined object resource and adds it to the current object definition, after applying the provided matrix transform. This composition of an object definition from multiple primitive components can provide a very compact file size for a quite complex model. In keeping with the use of a simple parser, producers MUST define objects prior to referencing them as components.
 ## Material Resources
 
 ### <basematerials> Element
+![](http://i.imgur.com/vBbThvZ.png)
 
 ## Base Material
+![](http://i.imgur.com/jfaUXE6.png)
+![](http://i.imgur.com/7AFdLjc.png)
 
 
