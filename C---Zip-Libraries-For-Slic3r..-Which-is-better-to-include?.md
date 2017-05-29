@@ -9,11 +9,12 @@ zipper.add("somefile.txt");
 zipper.add("myFolder");
 zipper.close();
 ```
+* This repository is an active repository.
 NOTE: I've tested it on Mac and it's built.
 
 ## [Zip](https://github.com/kuba--/zip)
 * It’s built on miniz library which is a single .c file. It's built using cmake.
-* Disadvantages: I didn't find a recent contributions or main GitHub repository of miniz library 
+* This repository is an active repository although I didn't find a recent contributions or main GitHub repository of miniz library. 
 NOTE: I've tested it on Mac and it's built.
 
 ## [Libzippp](https://github.com/ctabin/libzippp)
