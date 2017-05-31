@@ -72,7 +72,7 @@ A typical 3MF Document:
 * Study how to incorporate the used libraries and make sure all platforms are fully
 supported.
 ## First Milestone
-#### May 30th - June 4rd*
+#### May 30th - June 4th*
 * Add --export-3mf option to Slic3r command line interface.
 * Create the TMF class in Slic3r::IO.
 * Write the Metadata for Model (to be added in the Model class as a data member).
@@ -90,7 +90,7 @@ supported.
 * Test the function and fix any bugs or errors.
 
 ## Second Milestone:
-#### June 26 - June 30th,  Begin of Phase 2
+#### June 26th - June 30th,  Begin of Phase 2
 * Create the 3MF XML Parser struct.
 #### July 3rd - July 7th
 * Read Model Metadata.
