@@ -64,7 +64,7 @@ A typical 3MF Document:
 
 # Deliverables
 ## Community Bonding Period
-● May 4th - May 29th
+#### May 4th - May 29th
 * Prepare the coding environment & Create a blog.
 * Reread More about 3mf Specification.
 * Study XML structure.
@@ -72,49 +72,49 @@ A typical 3MF Document:
 * Study how to incorporate the used libraries and make sure all platforms are fully
 supported.
 ## First Milestone
-● May 30th - June 4rd*
+#### May 30th - June 4rd*
 * Add --export-3mf option to Slic3r command line interface.
 * Create the TMF class in Slic3r::IO.
 * Write the Metadata for Model (to be added in the Model class as a data member).
 
-● June 5th - June 10th*
+#### June 5th - June 10th*
 * Write Model Materials.
 
-● June 12th - June 17th*
+#### June 12th - June 17th*
 *  Write Model Objects.
 *  Write Model Volumes.
 
-● June 19th - June 25th,  End of Phase 1
+#### June 19th - June 25th,  End of Phase 1
 * Write the Slic3r custom config in <slic3r:metadata> element.
 * Test the function and fix any bugs or errors.
 
 ## Second Milestone:
-● June 26 - June 30th,  Begin of Phase 2
+#### June 26 - June 30th,  Begin of Phase 2
 * Create the 3MF XML Parser struct.
-● July 3rd - July 7th
+#### July 3rd - July 7th
 * Read Model Metadata.
 * Read Model Materials in <resources> elements. 
 * Read Model Volumes.
-● July 10th - July 14th
+#### July 10th - July 14th
 * Read Model Instances.
 * Read Slic3r custom config in <slic3r:metadata> element.
-● July 17th - July 21th,  End of Phase 2
+#### July 17th - July 21th,  End of Phase 2
 * Complete anything unfinished.
 * Fix any bugs.
 
 ## Third Milestone:
-● July 24th - July 28th,  Begin of Phase 3
+#### July 24th - July 28th,  Begin of Phase 3
 *  update the classes or functions that are required to integrate the read/write
 functionality to the GUI.
-● July 31st - August 4th
+#### July 31st - August 4th
 * Prototype and implementation for the read function test suite.
-● August 7th - August 11th
+#### August 7th - August 11th
 * Fix bugs and test for any other potential bugs.
 * Prototype and implementation for write function test suite.
-● August 14th - August 18th
+#### August 14th - August 18th
 * Fix bugs and test for any other potential bugs.
 * See if anything could be improved or if extra functionalities could be added (May be extended after GSoC)
-● August 21st - August 29th,  Including the Final Week
+#### August 21st - August 29th,  Including the Final Week
 *  Push my third commit to the repository containing the test suites and any other improvements.
 
 [The timeline is subject to change after discussion with the mentors]
