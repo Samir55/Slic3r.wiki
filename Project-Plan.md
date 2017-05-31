@@ -86,6 +86,7 @@ supported.
 
 #### June 19th - June 25th,  End of Phase 1
 * Write the Slic3r custom config in <slic3r:metadata> element.
+* Write <Build> element having ModelInstances.
 * Test the function and fix any bugs or errors.
 
 ## Second Milestone:
@@ -96,7 +97,7 @@ supported.
 * Read Model Materials in <resources> elements. 
 * Read Model Volumes.
 #### July 10th - July 14th
-* Read Model Instances.
+* Read Model Instances in the <Build> element.
 * Read Slic3r custom config in <slic3r:metadata> element.
 #### July 17th - July 21th,  End of Phase 2
 * Complete anything unfinished.
@@ -117,7 +118,7 @@ functionality to the GUI.
 #### August 21st - August 29th,  Including the Final Week
 *  Push my third commit to the repository containing the test suites and any other improvements.
 
-[The timeline is subject to change after discussion with the mentors]
+[The timeline is subject to change after discussion with the mentors].
 
 # Time Availability:
 I will stick to the 40 hours/week availability although there would be final exams in the weeks denoted by * in the previous schedule.
