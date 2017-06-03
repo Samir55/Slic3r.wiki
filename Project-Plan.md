@@ -86,7 +86,7 @@ supported.
 
 #### June 19th - June 25th,  End of Phase 1
 * Write the Slic3r custom config in <slic3r:metadata> element.
-* Write <Build> element having ModelInstances.
+* Write < Build > element having ModelInstances.
 * Test the function and fix any bugs or errors.
 
 ## Second Milestone:
