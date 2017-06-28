@@ -90,7 +90,7 @@ supported.
 * Test the function and fix any bugs or errors.
 
 ## Second Milestone:
-#### June 26th - June 30th,  Begin of Phase 2
+#### June 28th - June 2th,  Begin of Phase 2
 * Create the 3MF XML Parser struct.
 #### July 3rd - July 7th
 * Read Model Metadata.
