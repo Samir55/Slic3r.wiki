@@ -94,11 +94,11 @@ supported.
 * Create the 3MF XML Parser struct.
 #### July 3rd - July 7th
 * Read Model Metadata.
-* Read Model Materials in <resources> elements. 
+* Read Model Materials in \<resources\> elements. 
 * Read Model Volumes.
 #### July 10th - July 14th
-* Read Model Instances in the <Build> element.
-* Read Slic3r custom config in <slic3r:metadata> element.
+* Read Model Instances in the \<Build\> element.
+* Read Slic3r custom config in \<slic3r:metadata\> element.
 #### July 17th - July 21th,  End of Phase 2
 * Complete anything unfinished.
 * Fix any bugs.
