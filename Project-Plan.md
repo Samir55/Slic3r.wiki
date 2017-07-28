@@ -116,13 +116,12 @@ functionality to the GUI.
 * Fix bugs and test for any other potential bugs.
 * See if anything could be improved or if extra functionalities could be added (May be extended after GSoC)
 #### August 21st - August 29th,  Including the Final Week
-*  Push my third commit to the repository containing the test suites and any other improvements.
-
+*  See if anything could be improved or if extra functionalities could be added.
 [The timeline is subject to change after discussion with the mentors].
 
 # Time Availability:
 I will stick to the 40 hours/week availability although there would be final exams in the weeks denoted by * in the previous schedule.
 
 # Future Development (May be after GSoC):
-● Support Slicing encoding. The 3MF slice extension allows storing low level printer data to be stored in the 3MF package. The Models are stored as 2D stacks beside their 3D meshes. Due to the large sliced data, it can be stored in separate XML document in the same package.
+● Support Slicing encoding. The 3MF slice extension allows storing low-level printer data to be stored in the 3MF package. The Models are stored as 2D stacks beside their 3D meshes. Due to the large sliced data, it can be stored in separate XML document in the same package.
  
