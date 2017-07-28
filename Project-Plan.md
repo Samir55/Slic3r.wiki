@@ -104,15 +104,15 @@ supported.
 * Fix any bugs.
 
 ## Third Milestone:
-#### July 24th - July 28th,  Begin of Phase 3
+#### July 29th - July 30th,  Begin of Phase 3
 *  update the classes or functions that are required to integrate the read/write
 functionality to the GUI.
-#### July 31st - August 4th
+#### July 31st - August 6th
 * Prototype and implementation for the read function test suite.
-#### August 7th - August 11th
+#### August 7th - August 13th
 * Fix bugs and test for any other potential bugs.
 * Prototype and implementation for write function test suite.
-#### August 14th - August 18th
+#### August 14th - August 19th
 * Fix bugs and test for any other potential bugs.
 * See if anything could be improved or if extra functionalities could be added (May be extended after GSoC)
 #### August 21st - August 29th,  Including the Final Week
