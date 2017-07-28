@@ -117,6 +117,7 @@ functionality to the GUI.
 * See if anything could be improved or if extra functionalities could be added (May be extended after GSoC)
 #### August 21st - August 29th,  Including the Final Week
 *  See if anything could be improved or if extra functionalities could be added.
+
 [The timeline is subject to change after discussion with the mentors].
 
 # Time Availability:
