@@ -42,17 +42,17 @@ A typical 3MF Document:
 * The 3D Model has 2 sections: a set of resource definitions that include objects and materials, as well as a set of specific items to actually build.  
 
 ## 3MF to Slic3r::Model Mappings
-
-* Material Element ->  ModelMaterial.
+* Object -> ModelObject.
+* Mesh -> ModelVolume.
 * Triangles -> TriangleMeshes in ModelVolumes.
-* Objects in Build items elements (The output) -> ModelObjects.
+* Objects in Build items elements (The output) -> ModelInstances.
 
 ## What Should Slic3r support?
-* base materials elements.
 * Model element metadata.
-* Model resources element. 
+* Model resources element including meshes and volumes. 
 
-## What may not Slic3r support?
+## What would not Slic3r support?
+* 3MF Materials. They are not useful in our case . 3MF materials are found at the object level and at the triangle level but not found at the volume level.
 * Digital signatures.
 * PrintTicket.
 * Thumbnail (as the file may be read from other supported formats where there are no thumbnails available).
@@ -124,5 +124,6 @@ functionality to the GUI.
 I will stick to the 40 hours/week availability although there would be final exams in the weeks denoted by * in the previous schedule.
 
 # Future Development (May be after GSoC):
-● Support Slicing encoding. The 3MF slice extension allows storing low-level printer data to be stored in the 3MF package. The Models are stored as 2D stacks beside their 3D meshes. Due to the large sliced data, it can be stored in separate XML document in the same package.
+● Support Slicing encoding. 
+* The 3MF slice extension allows storing low-level printer data to be stored in the 3MF package. The Models are stored as 2D stacks beside their 3D meshes. Due to the large sliced data, it can be stored in separate XML document in the same package.
  
