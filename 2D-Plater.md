@@ -6,7 +6,7 @@ You can move a selected instance using keyboard in the 2D plater view/
 
 You are also able to configure the displacement or nudge value. To change the nudge value (it's 1mm by default):
 * Press <kbd>Ctrl or ⌘ Command</kbd> + <kbd>,</kbd>.
-* Press <kbd>⌘ Command</kbd> + <kbd>,</kbd> on MacOS.
+
   
 In the "2D plater nudge value" box you can assign integer values as well as decimal values (the minimum value is 0.1 mm).
 
